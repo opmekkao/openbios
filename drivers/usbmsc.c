@@ -91,15 +91,13 @@ const unsigned int cbw_signature = 0x43425355;
 const unsigned int csw_signature = 0x53425355;
 
 typedef struct {
-	unsigned int dCBWSignature;
-	unsigned int dCBWTag;
-	unsigned int dCBWDataTransferLength;
-	unsigned char bmCBWFlags;
-	unsigned long bCBWLUN:4;
-	unsigned long:4;
-	unsigned long bCBWCBLength:5;
-	unsigned long:3;
-	unsigned char CBWCB[31 - 15];
+	u32 dCBWSignature;
+	u32 dCBWTag;
+	u32 dCBWDataTransferLength;
+	u8 bmCBWFlags;
+	u8 bCBWLUN;
+	u8 bCBWCBLength;
+	u8 CBWCB[16];
 } __attribute__ ((packed)) cbw_t;
 
 typedef struct {
